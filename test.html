@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test</title></head>
+<body>
+<script src="data.js"></script>
+<script src="syllabus.js"></script>
+<script src="resources.js"></script>
+<script>
+console.log("data.js loaded:", typeof GameData);
+console.log("syllabus.js loaded:", typeof Syllabus);
+console.log("resources.js loaded:", typeof EducationalResources);
+console.log("ResourceHelper loaded:", typeof ResourceHelper);
+console.log("Resources keys:", Object.keys(EducationalResources || {}));
+</script>
+</body>
+</html>

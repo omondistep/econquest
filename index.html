@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EconQuest | Economics Education</title>
+    <meta name="description" content="Master economics through world-class online education. Interactive courses, simulations, and real-world applications.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <div class="hbs-shield">
+                    <span class="shield-text">EQ</span>
+                </div>
+            </div>
+            <h1 class="loading-title">EconQuest</h1>
+            <p class="loading-subtitle">Loading world-class economics education...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="#dashboard" class="logo" data-view="dashboard">
+                        <span class="logo-shield">EQ</span>
+                        <span class="logo-text">EconQuest</span>
+                    </a>
+                    <nav class="main-nav">
+                        <a href="#learn" class="nav-item" data-view="learn">Courses</a>
+                        <a href="#simulations" class="nav-item" data-view="simulations">Simulations</a>
+                        <a href="#calculator" class="nav-item" data-view="calculator">Tools</a>
+                        <a href="#quests" class="nav-item" data-view="quests">Practice</a>
+                        <a href="#resources" class="nav-item" data-view="resources">Resources</a>
+                    </nav>
+                </div>
+                <div class="nav-right">
+                    <!-- Global Search -->
+                    <div class="global-search">
+                        <input type="text" 
+                               placeholder="Search courses, topics, concepts..." 
+                               id="searchInput" 
+                               autocomplete="off"
+                               aria-label="Search">
+                        <button class="search-btn" aria-label="Search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                        <!-- Search Dropdown -->
+                        <div id="searchDropdown" class="search-dropdown"></div>
+                    </div>
+                    
+                    <div class="nav-actions">
+                        <button class="action-btn" id="helpBtn" aria-label="Help">
+                            <span>Help</span>
+                        </button>
+                        <div class="user-menu">
+                            <button class="user-btn" id="userMenuBtn">
+                                <span class="user-name" id="userName">Student</span>
+                                <span class="user-arrow">▼</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <!-- Dashboard View -->
+                <div id="dashboardView" class="view active">
+                    <!-- Hero Section -->
+                    <section class="hero">
+                        <div class="hero-content">
+                            <span class="hero-eyebrow">Welcome back, <span id="welcomeName">Student</span></span>
+                            <h1 class="hero-title">Continue your economics journey</h1>
+                            <p class="hero-subtitle">Master economic principles through interactive courses, real-world simulations, and expert-led content.</p>
+                            <div class="hero-actions">
+                                <a href="#learn" class="btn btn-primary" data-view="learn">Explore Courses</a>
+                                <a href="#quests" class="btn btn-secondary" data-view="quests">Continue Learning</a>
+                            </div>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="hero-stat-value" id="completedQuests">0</span>
+                                <span class="hero-stat-label">Lessons Completed</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value" id="studyTime">0h</span>
+                                <span class="hero-stat-label">Study Time</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value" id="conceptsMastered">0</span>
+                                <span class="hero-stat-label">Concepts Mastered</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Course Categories -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">Browse by Category</h2>
+                            <a href="#learn" class="section-link" data-view="learn">View All →</a>
+                        </div>
+                        <div class="categories-grid" id="categoriesGrid">
+                            <!-- Dynamic categories -->
+                        </div>
+                    </section>
+
+                    <!-- Featured Courses -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">Featured Courses</h2>
+                        </div>
+                        <div class="course-grid" id="featuredCourses">
+                            <!-- Dynamic featured courses -->
+                        </div>
+                    </section>
+
+                    <!-- Continue Learning -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">Continue Learning</h2>
+                        </div>
+                        <div class="course-cards" id="continueCards">
+                            <!-- Dynamic content -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Courses (Learn) View -->
+                <div id="learnView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Courses</h1>
+                            <p>Explore our comprehensive economics curriculum designed for real-world application.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Catalog Filters -->
+                    <div class="catalog-filters">
+                        <div class="filter-row">
+                            <div class="catalog-search">
+                                <span class="catalog-search-icon">🔍</span>
+                                <input type="text" id="lessonSearchInput" placeholder="Search courses by title, topic, or keyword..." autocomplete="off">
+                                <button class="catalog-search-clear" id="clearSearch">✕</button>
+                            </div>
+                            <div class="filter-group">
+                                <select id="categoryFilter" class="filter-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="basic">Basic Economic Ideas</option>
+                                    <option value="micro">Price System & Microeconomy</option>
+                                    <option value="micro-policy">Government Micro Intervention</option>
+                                    <option value="macro">The Macroeconomy</option>
+                                    <option value="macro-policy">Government Macro Intervention</option>
+                                    <option value="agriculture">Agricultural Economics</option>
+                                </select>
+                                <select id="sortSelect" class="filter-select">
+                                    <option value="default">Sort by Recommended</option>
+                                    <option value="alphabetical">Alphabetical</option>
+                                    <option value="category">By Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Active Filters -->
+                        <div class="active-filters" id="activeFilters"></div>
+                    </div>
+                    
+                    <!-- Results Count -->
+                    <div class="results-count" id="lessonCounter">
+                        Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> courses
+                    </div>
+                    
+                    <!-- Course Grid -->
+                    <div class="course-grid-large" id="lessonsGrid">
+                        <!-- Dynamic lesson cards -->
+                    </div>
+                </div>
+
+                <!-- Practice (Quests) View -->
+                <div id="questsView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Practice</h1>
+                            <p>Apply your knowledge through interactive exercises and assessments.</p>
+                        </div>
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All</button>
+                        <button class="filter-tab" data-filter="beginner">Beginner</button>
+                        <button class="filter-tab" data-filter="intermediate">Intermediate</button>
+                        <button class="filter-tab" data-filter="advanced">Advanced</button>
+                    </div>
+                    <div class="practice-grid" id="questsGrid">
+                        <!-- Dynamic quest cards -->
+                    </div>
+                </div>
+
+                <!-- Simulations View -->
+                <div id="simulationsView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Simulations</h1>
+                            <p>Experiment with economic models and see real-time outcomes.</p>
+                        </div>
+                    </div>
+                    <div class="simulation-grid" id="simulationsGrid">
+                        <!-- Dynamic simulations -->
+                    </div>
+                </div>
+
+                <!-- Tools (Calculator) View -->
+                <div id="calculatorView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Tools</h1>
+                            <p>Economic calculators and analysis tools for your studies.</p>
+                        </div>
+                    </div>
+                    <div class="tools-grid" id="toolsGrid">
+                        <!-- Dynamic tools -->
+                    </div>
+                </div>
+
+                <!-- Achievements View -->
+                <div id="achievementsView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Achievements</h1>
+                            <p id="achievementsProgress">Track your learning progress</p>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Dynamic achievements -->
+                    </div>
+                </div>
+
+                <!-- Lesson View -->
+                <div id="lessonView" class="view lesson-view">
+                    <div class="lesson-header">
+                        <div class="lesson-header-content">
+                            <button class="back-btn" id="backBtn">← Back to Courses</button>
+                            <div class="lesson-progress-track">
+                                <div class="lesson-progress-bar">
+                                    <div class="lesson-progress" id="lessonProgress"></div>
+                                </div>
+                                <span class="lesson-progress-text">Your Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lesson-container">
+                        <div class="lesson-content" id="lessonContent">
+                            <!-- Dynamic lesson content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources View -->
+                <div id="resourcesView" class="view">
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1>Learning Resources</h1>
+                            <p>Curated videos, articles, and official sources for deeper learning.</p>
+                        </div>
+                    </div>
+                    <div class="resources-container">
+                        <div class="resources-search">
+                            <input type="text" id="resourcesSearch" placeholder="Search resources by topic or type...">
+                            <div class="resources-filters">
+                                <button class="resource-filter active" data-filter="all">All</button>
+                                <button class="resource-filter" data-filter="video">Videos</button>
+                                <button class="resource-filter" data-filter="article">Articles</button>
+                                <button class="resource-filter" data-filter="official">Official</button>
+                                <button class="resource-filter" data-filter="data">Data</button>
+                                <button class="resource-filter" data-filter="course">Courses</button>
+                            </div>
+                        </div>
+                        <div class="resources-grid" id="resourcesGrid">
+                            <!-- Dynamic resources -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">EQ</span>
+                    <span class="footer-name">EconQuest</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#learn" data-view="learn">Courses</a>
+                    <a href="#simulations" data-view="simulations">Simulations</a>
+                    <a href="#calculator" data-view="calculator">Tools</a>
+                    <a href="#quests" data-view="quests">Practice</a>
+                    <a href="#resources" data-view="resources">Resources</a>
+                </div>
+                <p class="footer-copyright">© 2026 EconQuest. Educational use only.</p>
+            </div>
+        </footer>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="syllabus.js"></script>
+    <script src="resources.js"></script>
+    <script src="simulations.js"></script>
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
